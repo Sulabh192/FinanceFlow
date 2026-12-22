@@ -1,0 +1,35 @@
+FinanceFlow — Power BI DAX
+Create each table, calculated column, and measure individually.
+Use the table names from README.md.
+
+NEW TABLE
+Calendar = CALENDAR(MIN(Transactions[transaction_date]), MAX(Transactions[transaction_date]))
+
+NEW COLUMNS (in Calendar)
+MonthStart = DATE(YEAR('Calendar'[Date]), MONTH('Calendar'[Date]), 1)
+
+MonthLabel = FORMAT('Calendar'[Date], "MMM yyyy")
+
+TRANSACTIONS MEASURES
+Total Income = CALCULATE(SUM(Transactions[amount]), Transactions[direction] = "INCOME")
+
+Total Expenses = CALCULATE(SUM(Transactions[amount]), Transactions[direction] = "EXPENSE")
+
+Net Cash Flow = [Total Income] - [Total Expenses]
+
+Savings Rate = DIVIDE([Net Cash Flow], [Total Income])
+
+Transaction Count = COUNTROWS(Transactions)
+
+Average Expense = CALCULATE(AVERAGE(Transactions[amount]), Transactions[direction] = "EXPENSE")
+
+BUDGETPERFORMANCE MEASURES
+Budget Target = SUM(BudgetPerformance[budget_amount])
+
+Budget Actual = SUM(BudgetPerformance[spent])
+
+Budget Remaining = [Budget Target] - [Budget Actual]
+
+Budget Utilization = DIVIDE([Budget Actual], [Budget Target])
+
+Format Savings Rate and Budget Utilization as percentage. Keep all money measures USD.

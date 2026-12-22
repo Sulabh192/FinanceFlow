@@ -1,0 +1,39 @@
+
+# IntelliJ
+.idea/
+*.iml
+
+# Java and Maven
+target/
+*.class
+
+# React and Node.js
+node_modules/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and temporary files
+*.log
+*.phase5-backup
+
+# Generated reports and potentially private data
+reports/analytics/
+*.pbix
+*.sql.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
